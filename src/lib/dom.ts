@@ -5,9 +5,6 @@ import { useEffect, useState } from 'react';
 export const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Matches the 900px breakpoint in src/styles/responsive.css
-export const isDesktop = () => typeof window !== 'undefined' && window.innerWidth > 900;
-
 export function hasWebGL() {
   try {
     const c = document.createElement('canvas');

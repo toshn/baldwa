@@ -12,7 +12,6 @@
 .plan-flat{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:24px}
 
 /* Room labels over the model */
-.rlabels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .rlabel{white-space:nowrap;text-align:center;background:rgba(47,65,86,.86);color:#fff;padding:5px 9px 6px;border-radius:7px;font:600 10px/1.25 var(--f-sans);letter-spacing:.12em;text-transform:uppercase}
 .rlabel small{display:block;font:500 10px/1.3 var(--f-sans);letter-spacing:.02em;color:var(--gold);text-transform:none}
 .rlabel.hot{background:var(--gold);color:var(--ink)}

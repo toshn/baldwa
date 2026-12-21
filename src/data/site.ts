@@ -190,29 +190,25 @@ export const SERVICES: Service[] = [
   },
 ];
 
-// The services no longer have pages of their own (client, 2026-11-21): each one is shown under its group's tab on the
-// Services page, so a service's link opens that tab.
-export const servicePath = (s: Service) => `/services#${SERVICE_GROUPS.find((g) => g.slugs.includes(s.slug))!.key}`;
-
 // The services grouped in three (client, 2026-11-21), in this order, on the homepage notebook and the Services page.
 // Text is the brief's own wording for those services. Each group links to the pages of the services it covers.
-export type ServiceGroup = { key: string; title: string; text: string; slugs: string[]; image: { src: string; alt: string } };
+export type ServiceGroup = { key: string; title: string; text: string; slugs: string[] };
 const svc = (slug: string) => SERVICES.find((s) => s.slug === slug)!;
 export const SERVICE_GROUPS: ServiceGroup[] = [
   {
     key: 'pmc', title: 'PMC and Construction Management',
     text: 'Baldwa and Associates oversees every phase of construction to safeguard timely, cost-effective and quality-assured distribution: vendor coordination, budget control, schedule tracking and quality declaration audits.',
-    slugs: ['project-management-consultancy'], image: svc('project-management-consultancy').image,
+    slugs: ['project-management-consultancy'],
   },
   {
     key: 'design', title: 'Architecture, Interior Design and Consultancy',
     text: 'End-to-end preparation, conceptual design and operational management for residential, financial and institutional projects, with modified, practical and modern interior solutions and strategic architectural consultancy.',
-    slugs: ['architecture', 'interior-design', 'architectural-consultancy'], image: svc('architecture').image,
+    slugs: ['architecture', 'interior-design', 'architectural-consultancy'],
   },
   {
     key: 'bim', title: 'BIM Engineering',
     text: svc('bim-engineering').home!.text,
-    slugs: ['bim-engineering'], image: svc('bim-engineering').image,
+    slugs: ['bim-engineering'],
   },
 ];
 // Link for a group: its tab on the Services page.

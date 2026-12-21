@@ -1,16 +1,2 @@
-/* ---------- Homepage intro and the inner page frame ---------- */
-
-/* Homepage intro (HomeIntro.tsx): the brief's opening paragraphs, large and calm, on the almond canvas */
-.intro-sec{padding-block:72px 40px}
-.intro-in{max-width:1100px}
-.intro-lead{margin:18px 0 0;font-size:clamp(22px,2.3vw,34px);line-height:1.35;font-weight:400;letter-spacing:-.015em;color:var(--ink);text-wrap:pretty}
-.intro-text{margin:22px 0 0;max-width:62ch;font-size:18px;line-height:1.65;color:var(--ink-2)}
-.text-link{display:inline-flex;gap:10px;margin-top:26px;font:600 13px/1 var(--f-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-decoration:none;padding:8px 0;transition:color .3s}
-.text-link:hover{color:var(--fog)}
-
 /* ---------- Inner pages (PageShell.tsx): the frame; the pages themselves are styled in inner.css ---------- */
 .pg{position:relative;min-height:100vh;padding-top:calc(var(--head) + 40px);background:var(--paper);overflow:clip}
-
-@media (max-width:900px){
-  .intro-sec{padding-block:56px 32px}
-}

@@ -2,64 +2,6 @@
 // Used by the Projects and Services masonry for width/height (lazy images keep their place) and srcset.
 export type ImageSize = { w: number; h: number; s: [string, number][] };
 export const IMAGE_SIZES: Record<string, ImageSize> = {
- "/images/about/founder-on-site.webp": {
-  "w": 591,
-  "h": 1280,
-  "s": [
-   [
-    "/images/w/480/about/founder-on-site.webp",
-    480
-   ]
-  ]
- },
- "/images/about/founder-portrait.webp": {
-  "w": 853,
-  "h": 1280,
-  "s": [
-   [
-    "/images/w/480/about/founder-portrait.webp",
-    480
-   ]
-  ]
- },
- "/images/about/site-inspection.webp": {
-  "w": 591,
-  "h": 1280,
-  "s": [
-   [
-    "/images/w/480/about/site-inspection.webp",
-    480
-   ]
-  ]
- },
- "/images/about/team-group-site.webp": {
-  "w": 1600,
-  "h": 1200,
-  "s": [
-   [
-    "/images/w/480/about/team-group-site.webp",
-    480
-   ],
-   [
-    "/images/w/800/about/team-group-site.webp",
-    800
-   ]
-  ]
- },
- "/images/about/team-on-site.webp": {
-  "w": 1600,
-  "h": 1200,
-  "s": [
-   [
-    "/images/w/480/about/team-on-site.webp",
-    480
-   ],
-   [
-    "/images/w/800/about/team-on-site.webp",
-    800
-   ]
-  ]
- },
  "/images/projects/arched-villa-dusk.webp": {
   "w": 1600,
   "h": 815,
@@ -3369,20 +3311,6 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
    ]
   ]
  },
- "/images/projects/residence-construction.webp": {
-  "w": 1800,
-  "h": 1200,
-  "s": [
-   [
-    "/images/w/480/projects/residence-construction.webp",
-    480
-   ],
-   [
-    "/images/w/800/projects/residence-construction.webp",
-    800
-   ]
-  ]
- },
  "/images/projects/residence-exterior.webp": {
   "w": 1448,
   "h": 1086,
@@ -3523,20 +3451,6 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
    ]
   ]
  },
- "/images/services/bim.webp": {
-  "w": 1200,
-  "h": 1136,
-  "s": [
-   [
-    "/images/w/480/services/bim.webp",
-    480
-   ],
-   [
-    "/images/w/800/services/bim.webp",
-    800
-   ]
-  ]
- },
  "/images/services/design-ground-floor-plan.webp": {
   "w": 1600,
   "h": 1200,
@@ -3547,20 +3461,6 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
    ],
    [
     "/images/w/800/services/design-ground-floor-plan.webp",
-    800
-   ]
-  ]
- },
- "/images/services/design.webp": {
-  "w": 1200,
-  "h": 1098,
-  "s": [
-   [
-    "/images/w/480/services/design.webp",
-    480
-   ],
-   [
-    "/images/w/800/services/design.webp",
     800
    ]
   ]
@@ -3617,20 +3517,6 @@ export const IMAGE_SIZES: Record<string, ImageSize> = {
    ],
    [
     "/images/w/800/services/pmc-toilet-detail-plan-2.webp",
-    800
-   ]
-  ]
- },
- "/images/services/pmc.webp": {
-  "w": 1133,
-  "h": 1200,
-  "s": [
-   [
-    "/images/w/480/services/pmc.webp",
-    480
-   ],
-   [
-    "/images/w/800/services/pmc.webp",
     800
    ]
   ]

@@ -65,7 +65,6 @@ button{font-family:inherit}
 .gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .wrap{width:100%;max-width:1360px;margin-inline:auto}
 .eyebrow{font:600 12px/1.4 var(--f-body);letter-spacing:.28em;text-transform:uppercase;margin:0;color:var(--mute)}
-.eyebrow.on-dark{color:var(--night-mute)}
 .eyebrow.gold{color:var(--gold)}
 /* Section labels that stand alone as a section's heading (Featured projects, Interactive layout, Process, On site;
    client, 2026-11-24): centred, a little larger, and a clearer (not darker) navy than the teal eyebrow */
@@ -81,9 +80,6 @@ html.tone-light .g-word{color:var(--gold)}
 h1,h2,h3{font-family:var(--f-sans);font-weight:500;margin:0;text-wrap:balance;letter-spacing:-.025em}
 h2{font-size:clamp(42px,5.6vw,88px);line-height:1}
 h2 em{font-style:normal;font-weight:300;color:inherit}
-.lede{font-size:18px;line-height:1.65;color:var(--ink-2);max-width:56ch;margin:0}
-.on-dark .lede,.lede.on-dark{color:var(--night-mute)}
-.mono{font-variant-numeric:tabular-nums}
 
 /* Page tone (PageTone.tsx): after Why Baldwa the canvas turns blue smoke, then dark navy at the footer.
    html.tone-light is set over those tones: the text sitting directly on the canvas turns light. */

@@ -239,8 +239,8 @@ export default function AboutSlides() {
             </div>
           </div>
 
-          {/* 5. Our approach (client, 2026-12-02, in place of Awards): the second half of the About text and two site photos;
-              the founder's name under the second (moved here from the first slide) */}
+          {/* 5. Our approach (client, 2026-12-02, in place of Awards): the second half of the About text and two site photos
+              (the founder's name and role under the second were taken off on request, client 2026-12-21) */}
           <div className="ab2-slide ab2-s-approach" id="ab2-s3">
             <div className="ab2-in">
               <Head i={3} {...HEADS[3]} />
@@ -253,7 +253,6 @@ export default function AboutSlides() {
                   {ABOUT.approach.photos.map((ph) => (
                     <figure key={ph.src}>
                       <span><img src={ph.src} alt={ph.alt} width={ph.width} height={ph.height} decoding="async" /></span>
-                      {'founder' in ph && ph.founder && <figcaption><strong>{f.name}</strong><span>{f.role}, {BRAND.name}</span></figcaption>}
                     </figure>
                   ))}
                 </div>

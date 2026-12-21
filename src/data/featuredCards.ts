@@ -4,10 +4,8 @@
 // film, looping. 3 Interior: six interiors as an expanding-strip gallery (after the client's reference recording: one
 // picture open wide, the others narrow rounded strips; the next one opens in turn, by itself).
 // 4 PMC: the client's Virtual Binz film (site to finished building), looping. 5 Thailand Poshtel: since 2026-12-08 a film
-// (plan, walls rising, furnished room by room, zoom out to the building; scripts/poshtel-reel/make_reel.py). Before (2026-12-07, after
-// a reference recording; `kind: 'story'`): a blueprint of the building held up against its street, its lines set out on
-// the site, the building rising as a plain model, then in colour (no captions
-// and no close view, client 2026-12-07; the layers from scripts/walk/poshtel-stages.py, prefix `sketch`). 6 Industrial: the plant drawn from scratch like card 1 (client, 2026-12-07), from its
+// (plan, walls rising, furnished room by room, zoom out to the building; scripts/poshtel-reel/make_reel.py). 6 Industrial:
+// the plant drawn from scratch like card 1 (client, 2026-12-07), from its
 // site plan (src/data/plantPlan.ts) and its photo (scripts/walk/house-sketch.py plant).
 // `drawn` cards: `poster` is the photo (the end of the drawing, and the still under reduced motion), `sketch` the prefix of
 // the files made from it in public/images/walk/ (<sketch>-cut.webp, -shade.webp, -lines.json), `plan` the pen drawing.
@@ -17,9 +15,7 @@ import { PLANT_PLAN } from './plantPlan';
 export type FeaturedCard =
   | { key: string; area: string; name: string; kind: 'drawn'; poster: string; alt: string; sketch: string; plan: PlanItem[] }
   | { key: string; area: string; name: string; kind: 'film'; src: string; poster: string; alt: string; hideTop?: number }
-  | { key: string; area: string; name: string; kind: 'strips'; images: { src: string; alt: string }[] }
-  | { key: string; area: string; name: string; kind: 'story'; poster: string; alt: string; sketch: string }
-  | { key: string; area: string; name: string; kind: 'soon' };
+  | { key: string; area: string; name: string; kind: 'strips'; images: { src: string; alt: string }[] };
 
 // card 3's interiors (client, 2026-12-05; the Projects gallery's photos, 800 px copies from scripts/thumbs.py)
 const G = '/images/w/800/projects/gallery';
@@ -45,7 +41,7 @@ export const FEATURED_CARDS: FeaturedCard[] = [
     // VEED watermark (rows 30-101 of 1080) is kept out of the card by enlarging the film from its foot (hideTop)
     hideTop: 112 / 1080 },
   // (client, 2026-12-08: the reel brief) plan -> walls rise -> furnished room by room -> zoom out -> the finished building;
-  // scripts/poshtel-reel/make_reel.py. The blueprint story (kind 'story', 2026-12-07) is no longer used by any card.
+  // scripts/poshtel-reel/make_reel.py.
   { key: 'poshtel', area: 'c5', name: 'Thailand Poshtel', kind: 'film', src: '/videos/projects/thailand-poshtel.mp4',
     poster: '/images/projects/thailand-poshtel-film.webp',
     alt: 'Thailand Poshtel: white walls rising as the camera settles into a 3D view, then furnished room by room, then the finished corner building' },

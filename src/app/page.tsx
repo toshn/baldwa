@@ -14,7 +14,6 @@ import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import ScrollReveal from '@/components/ScrollReveal';
 import PageTone from '@/components/PageTone';
-import ProjectImagesProvider from '@/components/ProjectImages';
 import { preload } from 'react-dom';
 import { HERO_FILM } from '@/lib/journey/film';
 
@@ -24,9 +23,9 @@ export default function Home() {
   // (performance, 2026-12-09). The pictures are unchanged.
   preload('/images/journey/cloud-bank.webp', { as: 'image', fetchPriority: 'high' });
   preload('/images/journey/cloud-deck.webp', { as: 'image', fetchPriority: 'high' });
-  if (HERO_FILM) preload(HERO_FILM.poster, { as: 'image' });
+  preload(HERO_FILM.poster, { as: 'image' });
   return (
-    <ProjectImagesProvider>
+    <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG_LD) }} />
       <Intro />
       <Header />
@@ -45,6 +44,6 @@ export default function Home() {
       <Footer />
       <ScrollReveal />
       <PageTone />
-    </ProjectImagesProvider>
+    </>
   );
 }

@@ -8,7 +8,6 @@ export type PlanItem = { d: string; w: number; o?: number; label?: { x: number; 
 
 export const PLAN_W = 1448;
 export const PLAN_H = 1086;
-export const PLAN_AXIS = 905; // the line the sheet tilts about (the foot of the steps in the photo)
 
 const P: PlanItem[] = [];
 const add = (d: string, w: number, o?: number) => P.push({ d, w, o });

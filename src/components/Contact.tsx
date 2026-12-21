@@ -2,6 +2,7 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { gsap, useGSAP } from '@/lib/gsap';
 import { prefersReducedMotion, useNearViewport } from '@/lib/dom';
+import { CONTACT } from '@/data/site';
 
 // Project types (client, 2026-12-08). Choosing Other shows a field to type the project type in.
 const TYPES = ['Residential', 'Industrial', 'Commercial', 'Other'];
@@ -11,6 +12,7 @@ type Note = { kind: 'ok' | 'err'; text: string } | null;
 // variant 'card' (Contact page hero): only the form card, no heading and no line ribbon behind it.
 export default function Contact({ variant = 'section' }: { variant?: 'section' | 'card' }) {
   const [note, setNote] = useState<Note>(null);
+  const [busy, setBusy] = useState(false);
   const [type, setType] = useState(TYPES[0]);
   const other = useRef<HTMLInputElement>(null);
   const root = useRef<HTMLElement>(null);
@@ -83,10 +85,11 @@ export default function Contact({ variant = 'section' }: { variant?: 'section' |
     return () => { gsap.ticker.remove(tick); io.disconnect(); ro.disconnect(); };
   }, { scope: root, dependencies: [near] });
 
-  // Validates but does NOT send yet. Connect it to a route handler (src/app/api/enquiry/route.ts)
-  // or a form service (Formspree, Web3Forms, Resend…) at the TODO.
+  // Sends to src/app/api/enquiry/route.ts, which e-mails the studio (client, 2026-12-19). If that fails the visitor is given
+  // the phone number and e-mail address, and what they typed stays in the form.
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (busy) return;
     const form = e.currentTarget;
     const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
     if (data.type === 'Other' && data.typeOther?.trim()) data.type = `Other: ${data.typeOther.trim()}`;
@@ -96,9 +99,24 @@ export default function Contact({ variant = 'section' }: { variant?: 'section' |
       (form.elements.namedItem(data.name?.trim() ? 'phone' : 'name') as HTMLInputElement).focus();
       return;
     }
-    // TODO: await fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
-    console.info('Enquiry (not sent yet):', data);
-    setNote({ kind: 'ok', text: `Thank you, ${data.name.trim().split(' ')[0]}. This form is not connected yet, so please call the studio for now.` });
+    if (data.phone.replace(/\D/g, '').length < 7) {
+      setNote({ kind: 'err', text: 'Please check your phone number so we can reach you.' });
+      (form.elements.namedItem('phone') as HTMLInputElement).focus();
+      return;
+    }
+    setBusy(true);
+    setNote(null);
+    try {
+      const res = await fetch('/api/enquiry', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), signal: AbortSignal.timeout(45_000) });
+      if (!res.ok) throw new Error(String(res.status));
+      form.reset();
+      setType(TYPES[0]);
+      setNote({ kind: 'ok', text: `Thank you, ${data.name.trim().split(' ')[0]}. Your enquiry has been sent.` });
+    } catch {
+      setNote({ kind: 'err', text: `Sorry, your enquiry could not be sent. Please call ${CONTACT.phone} or write to ${CONTACT.email}.` });
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
@@ -130,8 +148,10 @@ export default function Contact({ variant = 'section' }: { variant?: 'section' |
           </div>
           <div className="fld full enq-pop"><label htmlFor="f-loc"><i>04</i>Plot location</label><input id="f-loc" name="location" /></div>
           <div className="fld full enq-pop"><label htmlFor="f-msg"><i>05</i>About the project</label><textarea id="f-msg" name="message" rows={2} /></div>
+          {/* for bots only: people never see or reach it (the server ignores enquiries that fill it in) */}
+          <div aria-hidden="true" style={{ position: 'absolute', left: -9999, width: 1, height: 1, overflow: 'hidden' }}><input name="bw_extra" tabIndex={-1} autoComplete="off" /></div>
           <div className="submit enq-pop">
-            <button className="btn-pop" type="submit">Send enquiry <svg width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4" /></svg></button>
+            <button className="btn-pop" type="submit" aria-disabled={busy}>{busy ? 'Sending…' : 'Send enquiry'} <svg width="22" height="10" viewBox="0 0 22 10" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M0 5h20M16 1l4 4-4 4" /></svg></button>
             <p className={`form-note${note ? ' ' + note.kind : ''}`} aria-live="polite">{note?.text}</p>
           </div>
         </form>

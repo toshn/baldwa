@@ -10,7 +10,7 @@ sys.path.insert(0, '../hero-nishit')
 from helmet import load_track, Path, Shell, Lettering, name_alpha, ink_over
 
 MASTER = 'C:/Users/USER/Downloads/Drone_shot_of_hotel_construction_c60e3202_1080p.mp4'
-SITE = '../../public/videos/hero-mobile.mp4'
+SITE = '_src/hero-mobile.mp4'  # the earlier phone film (the blurred mark patch); moved out of public/ on 2026-12-21
 FF = 'C:/Users/USER/AppData/Local/CapCut/Apps/9.1.0.3879/ffmpeg.exe'
 # the site encode: scrub-friendly (a keyframe every 8 frames, no B-frames), faststart. cq 19 (client, 2026-12-12: "quality too
 # degraded" on phones): 95% of the frames' fine detail kept, 15.8 MB; cq 25 (7.2 MB, the first version) kept 86%

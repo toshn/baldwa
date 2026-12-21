@@ -1,5 +1,5 @@
 """Gallery image sizes for the Projects and Services masonry (performance, 2026-12-03).
-For every image those pages show (paths found in src/data/projects.ts, gallery.ts and site.ts), writes smaller copies at
+For every image those pages show (paths found in src/data/projects.ts, gallery.ts and site.ts's SERVICE_PHOTOS), writes smaller copies at
 480 and 800 px wide (WebP, only when narrower than the original) into public/images/w/<width>/<same path>.webp, and
 src/data/imageSizes.ts with each image's pixel size and its copies. The originals stay untouched and are the largest
 candidate in the srcset, so the browser picks the smallest file that is still sharp at the size the tile is shown.
@@ -12,7 +12,10 @@ WIDTHS = (480, 800)
 
 paths = set()
 for f in SRCS:
-    paths |= set(re.findall(r"'(/images/[^']+\.(?:jpe?g|png|webp))'", open(os.path.join(ROOT, f), encoding='utf-8').read()))
+    text = open(os.path.join(ROOT, f), encoding='utf-8').read()
+    if f.endswith('site.ts'):  # only the Services page photos (2026-12-21: the About, service-card and illustration copies were never used)
+        i = text.index('export const SERVICE_PHOTOS'); text = text[i:text.index('\n};', i)]
+    paths |= set(re.findall(r"'(/images/[^']+\.(?:jpe?g|png|webp))'", text))
 table = {}
 for p in sorted(paths):
     full = os.path.join(PUB, p.lstrip('/'))

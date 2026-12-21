@@ -6,10 +6,8 @@
 // then back to a blank sheet. Card 6, the industrial plant, is drawn the same way from its own site plan and photo (client,
 // 2026-12-07), starting a little later so the two don't move in step. Cards 2 and 4 play the Poolside Villa and Virtual
 // Binz (PMC) films in a loop. Card 3 shows six interiors as strips, one open wide, opening in turn (after the client's
-// reference recording). Card 5, Thailand Poshtel, tells its building's story after another reference recording: a blueprint
-// held up against its street, the lines set out on the site, the building rising as a plain model, then in colour (no
-// captions and no close view, client 2026-12-07). They run while the section is on screen (paused when scrolled away). Reduced motion: the pictures, still.
-// (The six walk films that were here until 2026-12-05 are in backups/walk-films-2026-12-05/ and public/videos/walk/.)
+// reference recording). Card 5, Thailand Poshtel, plays its reel (scripts/poshtel-reel/make_reel.py). They run while the
+// section is on screen (paused when scrolled away). Reduced motion: the pictures, still.
 // Styles: walk-story.css.
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
@@ -26,12 +24,6 @@ const I = { plan: [.15, 1.75], tilt: [1.6, 2.4], lines: [2.1, 3.7], shade: [2.3,
 const SKETCH = '/images/walk';
 type Drawn = Extract<FeaturedCard, { kind: 'drawn' }>;
 const DRAWN = FEATURED_CARDS.filter((c): c is Drawn => c.kind === 'drawn');
-type Story = Extract<FeaturedCard, { kind: 'story' }>;
-const STORY = FEATURED_CARDS.filter((c): c is Story => c.kind === 'story');
-// the story card's beats (s): the blueprint drawn on the sheet held up against the street, the sheet opening to the whole
-// card (its lines now standing on the site, glowing), the model rising, the colour, a slow push on the finished building,
-// back to paper
-const T = { lines: [.15, 1.9], open: [1.9, 2.9], rise: [3, 4.6], color: [4.5, 5.5], push: [5.5, 8.2], out: [8.2, 8.8] };
 // card 3: how long a picture stays open, and the strips' move (s; client, 2026-12-07: faster, from 2.2 and .9)
 const STRIP_HOLD = 1.3, STRIP_MOVE = .6;
 // pen widths in the card: the plan is drawn at about a quarter of its size there, so the fine lines are thickened
@@ -67,11 +59,9 @@ export default function WalkStory() {
     if (!near || prefersReducedMotion()) return;
     let alive = true;
     const img = (src: string) => { const i = new Image(); i.src = src; return i.decode(); };
-    // each drawn or story card: its pen lines and every picture it shows, before its loop starts
-    const parts = (c: Drawn | Story) => c.kind === 'drawn'
-      ? [`${SKETCH}/${c.sketch}-shade.webp`, `${SKETCH}/${c.sketch}-cut.webp`, c.poster]
-      : [`${SKETCH}/${c.sketch}-site.webp`, `${SKETCH}/${c.sketch}-clay.webp`, `${SKETCH}/${c.sketch}-cut.webp`, c.poster];
-    [...DRAWN, ...STORY].forEach((c) => {
+    // each drawn card: its pen lines and every picture it shows, before its loop starts
+    const parts = (c: Drawn) => [`${SKETCH}/${c.sketch}-shade.webp`, `${SKETCH}/${c.sketch}-cut.webp`, c.poster];
+    DRAWN.forEach((c) => {
       if (drawnState.current[c.key]) return;
       drawnState.current[c.key] = 'loading';
       Promise.all([
@@ -85,7 +75,7 @@ export default function WalkStory() {
     });
     return () => {
       alive = false;
-      [...DRAWN, ...STORY].forEach((c) => { if (drawnState.current[c.key] === 'loading') delete drawnState.current[c.key]; });
+      DRAWN.forEach((c) => { if (drawnState.current[c.key] === 'loading') delete drawnState.current[c.key]; });
     };
   }, [near]);
 
@@ -138,50 +128,6 @@ export default function WalkStory() {
         .to(veil, { autoAlpha: 1, duration: len('out'), ease: 'power1.inOut' }, at('out'));
       redraw();
       return { key: c.key, card, tl, redraw };
-    });
-
-    // the story card (5): one timeline, looping, like the drawn cards (starting states set at once)
-    STORY.forEach((c) => {
-      const card = q(`[data-area=${c.area}]`)[0];
-      const cq = gsap.utils.selector(card);
-      const draw = { lines: 0 };
-      let linePen: Pen = [];
-      const redraw = () => {
-        if (!linePen.length) linePen = penOf(cq('.st-lines')[0]);
-        pen(linePen, draw.lines, .05);
-      };
-      const [scene, site, clay, color, photo, sheet, paper, lineSvg, veil] =
-        ['.st-scene', '.st-site', '.st-clay', '.st-color', '.st-photo', '.st-sheet', '.st-paper', '.st-lines', '.st-veil'].map((k) => cq(k)[0]);
-      const held = { scale: .64, rotation: -3, yPercent: 3 }; // the sheet held up in front of the street
-      gsap.set(veil, { autoAlpha: 1 });
-      gsap.set(scene, { scale: 1 });
-      gsap.set(site, { filter: 'blur(4px) brightness(0.78)' });
-      gsap.set([clay, color], { '--rev': 0 });
-      gsap.set(photo, { autoAlpha: 0 });
-      gsap.set(sheet, { ...held, autoAlpha: 1 });
-      gsap.set(paper, { autoAlpha: 1 });
-      gsap.set(lineSvg, { autoAlpha: 1, '--glow': 0 });
-      const at = (k: keyof typeof T) => T[k][0];
-      const len = (k: keyof typeof T) => T[k][1] - T[k][0];
-      const tl = gsap.timeline({ paused: true, repeat: -1, defaults: { lazy: false } });
-      tl.fromTo(veil, { autoAlpha: 1 }, { autoAlpha: 0, duration: .35, ease: 'power1.out' }, 0)
-        .fromTo(draw, { lines: 0 }, { lines: 1, duration: len('lines'), ease: 'power1.inOut', onUpdate: redraw }, at('lines'))
-        // the sheet opens to the whole card: its paper goes, its lines now stand on the street and glow
-        .fromTo(sheet, held, { scale: 1, rotation: 0, yPercent: 0, duration: len('open'), ease: 'power2.inOut' }, at('open'))
-        .fromTo(paper, { autoAlpha: 1 }, { autoAlpha: 0, duration: len('open') * .8, ease: 'power1.in' }, at('open'))
-        .fromTo(site, { filter: 'blur(4px) brightness(0.78)' }, { filter: 'blur(0px) brightness(0.8)', duration: len('open') }, at('open'))
-        .fromTo(lineSvg, { '--glow': 0 }, { '--glow': 1, duration: len('open'), ease: 'power1.in' }, at('open'))
-        // the building rises as a plain model through its lines, the daylight comes up
-        .fromTo(clay, { '--rev': 0 }, { '--rev': 1, duration: len('rise'), ease: 'power1.inOut' }, at('rise'))
-        .to(site, { filter: 'blur(0px) brightness(1)', duration: 1 }, at('rise'))
-        // then in colour; the lines go
-        .fromTo(color, { '--rev': 0 }, { '--rev': 1, duration: len('color'), ease: 'power1.inOut' }, at('color'))
-        .to(lineSvg, { autoAlpha: 0, '--glow': 0, duration: .8 }, at('color') + .1)
-        .fromTo(photo, { autoAlpha: 0 }, { autoAlpha: 1, duration: .4 }, T.color[1])
-        .fromTo(scene, { scale: 1 }, { scale: 1.04, duration: len('push'), ease: 'none' }, at('push'))
-        .to(veil, { autoAlpha: 1, duration: len('out'), ease: 'power1.inOut' }, at('out'));
-      redraw();
-      drawn.push({ key: c.key, card, tl, redraw });
     });
 
     // card 3: the interiors as strips, one open wide. Every panel's flex-grow is tweened together towards 1 for the one
@@ -282,14 +228,6 @@ export default function WalkStory() {
           <div className="ws-cards">
             {FEATURED_CARDS.map((c) => {
               const name = <span className="ws-name">{c.name}</span>;
-              if (c.kind === 'soon') {
-                return (
-                  <div key={c.key} className="ws-card ws-soon" data-area={c.area}>
-                    <span className="ws-soon-note">[Photo or film to come]</span>
-                    {name}
-                  </div>
-                );
-              }
               if (c.kind === 'strips') {
                 return (
                   <Link key={c.key} href="/projects" className="ws-card ws-strips" data-area={c.area} aria-label={`${c.name}: see all projects`}>
@@ -298,31 +236,6 @@ export default function WalkStory() {
                         <img src={near ? im.src : undefined} alt={im.alt} decoding="async" />
                       </span>
                     ))}
-                    {name}
-                  </Link>
-                );
-              }
-              if (c.kind === 'story') {
-                return (
-                  <Link key={c.key} href="/projects" className="ws-card ws-story" data-area={c.area} aria-label={`${c.name}: see all projects`}>
-                    <img className="ws-poster" src={c.poster} alt={c.alt} loading="lazy" decoding="async" />
-                    {/* the street (empty site, the model, the colour building, the render itself), the blueprint sheet over
-                        it; all in the render's own 1600 x 900 frame, the card's shape */}
-                    <div className="ws-intro st" aria-hidden="true">
-                      <div className="st-scene">
-                        <img className="st-layer st-site" src={near ? `${SKETCH}/${c.sketch}-site.webp` : undefined} alt="" />
-                        <img className="st-layer st-clay" src={near ? `${SKETCH}/${c.sketch}-clay.webp` : undefined} alt="" />
-                        <img className="st-layer st-color" src={near ? `${SKETCH}/${c.sketch}-cut.webp` : undefined} alt="" />
-                        <img className="st-layer st-photo" src={near ? c.poster : undefined} alt="" />
-                      </div>
-                      <div className="st-sheet">
-                        <span className="st-paper" />
-                        <svg className="st-lines" viewBox="0 0 1600 900">
-                          {(lines[c.key] ?? []).map(([x1, y1, x2, y2], i) => <path key={i} d={`M${x1} ${y1}L${x2} ${y2}`} pathLength={1} />)}
-                        </svg>
-                      </div>
-                      <span className="wi-veil st-veil" />
-                    </div>
                     {name}
                   </Link>
                 );

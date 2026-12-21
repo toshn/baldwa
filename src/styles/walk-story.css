@@ -31,25 +31,6 @@
 .ws-strips{display:flex;gap:clamp(3px,.3vw,5px);background:var(--paper)}
 .ws-strip{position:relative;flex:0 1 0;min-width:3.6%;overflow:hidden;border-radius:8px;background:var(--surface)}
 .ws-strip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;user-select:none}
-/* card 5, the story (after the client's reference recording): in the render's own frame (16:9, the card's shape) the street
-   (.st-scene: the empty site, the plain model and the colour building rising from the ground by --rev, the render itself),
-   the blueprint sheet held up over it (navy paper, almond pen lines; it opens to the whole card, its paper goes and its
-   lines glow with the accent as light, --glow); no captions and no close view (client, 2026-12-07) */
-.st-scene,.st-sheet{position:absolute;inset:0}
-.st-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.st-clay,.st-color{
-  -webkit-mask-image:linear-gradient(to top,#000 calc(var(--rev,0) * 118% - 18%),transparent calc(var(--rev,0) * 118%));
-  mask-image:linear-gradient(to top,#000 calc(var(--rev,0) * 118% - 18%),transparent calc(var(--rev,0) * 118%))}
-.st-sheet{transform-origin:50% 52%}
-.st-paper{position:absolute;inset:0;background:var(--ink);border-radius:6px;box-shadow:0 16px 34px -14px rgba(28,40,54,.6)}
-.st-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;
-  filter:drop-shadow(0 0 calc(var(--glow,0) * 5px) rgba(244,178,81,calc(var(--glow,0) * .95)))}
-.st-lines path{fill:none;stroke:var(--paper);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1;visibility:hidden}
-.st-veil{z-index:3}
-
-/* placeholders (cards 4-6) until the client's photos or films come: sky grey, the note in the middle */
-.ws-soon{display:flex;align-items:center;justify-content:center}
-.ws-soon-note{font:500 clamp(11px,.8vw,13px)/1.3 var(--f-sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
 
 /* card 1, the house drawn from scratch: on the plan's paper, one frame the shape of the house photo (4:3) at the card's
    height, centred. In it the sheet (the plan, drawn in pen, in soft window light), which tilts back about the foot of the
